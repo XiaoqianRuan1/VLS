@@ -1,0 +1,126 @@
+group: shape
+name: scratch_unseen_overfit
+load:
+
+batch_size: 48
+debug: false
+profile: false
+image_size: [224,224]
+gpu: 0
+max_epoch: 2000
+output_root: output
+resume: false
+seed: 0
+yaml:
+
+
+pretrain:
+    depth: /work/hdd/bfrb/xruan3/OVP3R/code/weights/depth.ckpt
+
+arch:
+    # general
+    num_heads: 8
+    latent_dim: 256
+    win_size: 16
+    # depth
+    depth:
+        encoder: resnet
+        n_blocks: 12
+        dsp: 2
+        pretrained: model/depth/pretrained_weights/omnidata_dpt_depth_v2.ckpt
+    # RGB
+    rgb:
+        encoder:
+        n_blocks: 12
+    # implicit
+    impl:
+        n_channels: 256
+        # attention-related
+        att_blocks: 2
+        mlp_ratio: 4.
+        posenc_perlayer: false
+        # mlp-related
+        mlp_layers: 8
+        posenc_3D: 0
+        skip_in: [2,4,6]
+        perspective_proj: false
+
+eval:
+    batch_size: 1
+    brute_force: false
+    n_vis: 50
+    vox_res: 64
+    num_points: 100000
+    range: [-1.5,1.5]
+    icp: false
+    f_thresholds: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2]
+
+data:
+    # Overfitting/capacity check: train AND test on the SAME 160 samples
+    # (16 categories x 10 each, data.finetune_unseen -- the true PartNet+
+    # ShapeNetPart unseen split). finetune_unseen.Dataset samples
+    # max_val_imgs/category with a fixed seed regardless of split="train" vs
+    # "test", so this is literally identical data both times -- if the model
+    # can't drive CD near zero on Table/FoldingChair here, that's a
+    # data/representational problem, not a generalization gap.
+    num_classes_test: 16
+    max_img_cat:
+    dataset_train: finetune_unseen
+    dataset_test: finetune_unseen
+    num_workers: 4
+    bgcolor: 1
+    shapenetpart:
+        cat:
+    pix3d:
+        cat:
+    ocrtoc:
+        cat:
+        erode_mask:
+    synthetic:
+        subset: ShapeNet55,objaverse
+        percentage: 1
+        exclude_unseen: false
+    finetune:
+        max_val_imgs: 10
+    train_sub:
+    val_sub:
+
+training:
+    n_sdf_points: 4096
+    shape_loss:
+        impt_weight: 1
+        impt_thres: 0.01
+    depth_loss:
+        grad_reg: 0.1
+        depth_inv: true
+        mask_shrink: false
+
+loss_weight:
+    shape: 1
+    depth:
+    intr:
+    text:
+    visual: 0.1
+
+optim:
+    lr: 3.e-5
+    lr_ft: 1.e-5
+    weight_decay: 0.05
+    fix_dpt: false
+    fix_clip: true
+    clip_norm: 1.0
+    amp: false
+    accum: 1
+    sched: true
+
+tb:
+    num_images: [4,8]
+
+freq:
+    print: 1
+    print_eval: 1
+    scalar: 50 # iterations
+    vis: 1000 # iterations
+    save_vis: 1000
+    ckpt_latest: 50 # iterations
+    eval: 1

@@ -1,0 +1,138 @@
+group: shape
+name: shape_recon
+load: 
+
+batch_size: 48
+debug: false
+profile: false
+image_size: [224,224]
+gpu: 0
+max_epoch: 300
+output_root: output
+resume: false
+seed: 0
+yaml:
+
+
+pretrain:
+    depth: weights/depth.ckpt
+
+arch:
+    # general
+    num_heads: 8
+    latent_dim: 256
+    win_size: 16
+    # depth
+    depth:
+        encoder: resnet
+        n_blocks: 12
+        dsp: 2
+        pretrained: model/depth/pretrained_weights/omnidata_dpt_depth_v2.ckpt
+    # RGB
+    rgb:
+        encoder: 
+        n_blocks: 12 
+    # implicit
+    impl:
+        n_channels: 256
+        # attention-related
+        att_blocks: 2
+        mlp_ratio: 4.
+        posenc_perlayer: false
+        # mlp-related
+        mlp_layers: 8
+        posenc_3D: 0
+        skip_in: [2,4,6]
+        # projection for deformable-attention reference points: false = weak-perspective
+        # (crude fixed affine remap of raw X,Y, ignoring Z), true = full perspective
+        # (u=fx*X/Z+cx, v=fy*Y/Z+cy). See TextFixedDeformImplicit.project vs .projection.
+        perspective_proj: false
+
+eval:
+    batch_size: 1
+    brute_force: false
+    n_vis: 50
+    vox_res: 64
+    num_points: 100000
+    range: [-1.5,1.5]
+    icp: false
+    f_thresholds: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2]
+
+data:
+    # 16 = PartNet-unseen (11 cats) + ShapeNetPart-unseen (5 cats), the true
+    # zero-shot generalization split (data.finetune_unseen), not the 49-category
+    # combined ShapeNetPart+PartNet train-list set data.finetune would give.
+    num_classes_test: 16
+    max_img_cat:
+    dataset_train: synthetic
+    dataset_test: finetune_unseen
+    num_workers: 6
+    bgcolor: 1
+    shapenetpart:
+        cat:
+    pix3d:
+        cat:
+    ocrtoc:
+        cat:
+        erode_mask:
+    synthetic:
+        subset: ShapeNet55,objaverse
+        percentage: 1
+        exclude_unseen: false
+        # per-category train-split repeat factor, e.g. {Eyeglasses: 4} --
+        # see data/synthetic.py's get_list(). null/omitted category = 1x.
+        oversample: null
+    finetune:
+        max_val_imgs: 10
+        subset: ShapeNetPart,PartNet
+        percentage: 1
+    train_sub:
+    val_sub:
+
+training:
+    n_sdf_points: 4096
+    shape_loss:
+        impt_weight: 1
+        impt_thres: 0.01
+    depth_loss:
+        grad_reg: 0.1
+        depth_inv: true
+        mask_shrink: false
+
+loss_weight:
+    shape: 1
+    depth: 
+    intr:
+    text: 
+    visual: 0.1
+    
+optim:
+    lr: 3.e-5
+    lr_ft: 1.e-5
+    # LR for impl_network.visual_impl_mlp's own param group + head-only
+    # warm-up length (iterations) during which every other module is frozen.
+    # Defaults (= lr, 0 iters) reproduce the old un-split single-group
+    # behavior exactly -- override both via CLI when resuming from a
+    # reset_visual_head.py checkpoint. See distill_engine.py setup_optimizer
+    # / _freeze_non_visual / train_iteration, added 2026-08-02.
+    lr_visual: 3.e-5
+    visual_warmup_iters: 0
+    weight_decay: 0.05
+    fix_dpt: false
+    fix_clip: true
+    clip_norm: 1.0
+    amp: false
+    accum: 1
+    sched: true
+
+tb:
+    num_images: [4,8]
+
+freq:
+    print: 1
+    print_eval: 1
+    scalar: 1000 # iterations
+    vis: 1000 # iterations
+    save_vis: 1000
+    ckpt_latest: 1000 # iterations
+    eval: 1

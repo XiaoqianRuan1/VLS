@@ -1,0 +1,110 @@
+group: shape
+name: distill_text
+load: output/shape/distill_unseen/checkpoint_best.pt
+
+batch_size: 42
+debug: false
+profile: false
+image_size: [224,224]
+gpu: 0
+max_epoch: 1
+output_root: output
+resume: false
+seed: 0
+yaml:
+
+
+pretrain:
+    depth: /work/hdd/bfrb/xruan3/OVP3R/code/weights/depth.ckpt
+
+arch:
+    num_heads: 8
+    latent_dim: 256
+    win_size: 16
+    depth:
+        encoder: resnet
+        n_blocks: 12
+        dsp: 2
+        pretrained: model/depth/pretrained_weights/omnidata_dpt_depth_v2.ckpt
+    rgb:
+        encoder:
+        n_blocks: 12
+    impl:
+        n_channels: 256
+        att_blocks: 2
+        mlp_ratio: 4.
+        posenc_perlayer: false
+        mlp_layers: 8
+        posenc_3D: 0
+        skip_in: [2,4,6]
+
+eval:
+    batch_size: 1
+    brute_force: false
+    n_vis: 50
+    vox_res: 64
+    num_points: 100000
+    range: [-1.5,1.5]
+    icp: false
+    f_thresholds: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2]
+
+data:
+    num_classes_test: 15
+    max_img_cat:
+    dataset_train: synthetic
+    dataset_test: synthetic
+    num_workers: 6
+    bgcolor: 1
+    shapenetpart:
+        cat:
+    pix3d:
+        cat:
+    ocrtoc:
+        cat:
+        erode_mask:
+    synthetic:
+        subset: ShapeNet55,objaverse
+        percentage: 1
+        exclude_unseen: true
+    train_sub:
+    val_sub:
+
+training:
+    n_sdf_points: 4096
+    shape_loss:
+        impt_weight: 1
+        impt_thres: 0.01
+    depth_loss:
+        grad_reg: 0.1
+        depth_inv: true
+        mask_shrink: false
+
+loss_weight:
+    shape: 1
+    depth:
+    intr:
+    text: 0.1
+    visual: 0.1
+
+optim:
+    lr: 3.e-5
+    lr_ft: 1.e-5
+    weight_decay: 0.05
+    fix_dpt: false
+    fix_clip: true
+    clip_norm:
+    amp: false
+    accum: 1
+    sched: false
+
+tb:
+    num_images: [4,8]
+
+freq:
+    print: 1
+    print_eval: 1
+    scalar: 1000
+    vis: 1000
+    save_vis: 1000
+    ckpt_latest: 1000
+    eval: 1

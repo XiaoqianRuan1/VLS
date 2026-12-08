@@ -1,0 +1,132 @@
+group: shape
+name: lora_pointwise_point30ep
+load: output/shape/point/latest.ckpt
+
+batch_size: 64
+debug: false
+profile: false
+image_size: [224,224]
+gpu: 0
+max_epoch: 30
+output_root: output
+resume: false
+seed: 0
+yaml:
+
+
+pretrain:
+    depth: /work/hdd/bfrb/xruan3/OVP3R/code/weights/depth.ckpt
+
+arch:
+    num_heads: 8
+    latent_dim: 256
+    win_size: 16
+    depth:
+        encoder: resnet
+        n_blocks: 12
+        dsp: 2
+        pretrained: model/depth/pretrained_weights/omnidata_dpt_depth_v2.ckpt
+    rgb:
+        encoder:
+        n_blocks: 12
+    impl:
+        n_channels: 256
+        att_blocks: 2
+        mlp_ratio: 4.
+        posenc_perlayer: false
+        mlp_layers: 8
+        posenc_3D: 0
+        skip_in: [2,4,6]
+
+eval:
+    batch_size: 32
+    brute_force: false
+    n_vis: 50
+    vox_res: 64
+    num_points: 100000
+    range: [-1.5,1.5]
+    icp: true
+    f_thresholds: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2]
+    # skip per-sample image/mesh/part-seg dumps every eval -- only write
+    # quantitative CD/F-score/PartIoU results (avoids the file-count quota
+    # blowout from dump_results() writing a vis_{epoch}/ folder every epoch)
+    dump_results: false
+
+data:
+    num_classes_test: 15
+    max_img_cat:
+    dataset_train: finetune
+    dataset_test: finetune
+    num_workers: 6
+    bgcolor: 1
+    shapenetpart:
+        cat:
+    pix3d:
+        cat:
+    ocrtoc:
+        cat:
+        erode_mask:
+    synthetic:
+        subset: objaverse,ShapeNet55
+        percentage: 1
+    finetune:
+        subset: ShapeNetPart,PartNet
+        percentage: 1
+    train_sub:
+    val_sub:
+
+training:
+    n_sdf_points: 4096
+    shape_loss:
+        impt_weight: 1
+        impt_thres: 0.01
+    depth_loss:
+        grad_reg: 0.1
+        depth_inv: true
+        mask_shrink: false
+
+loss_weight:
+    shape:
+    depth:
+    intr:
+    text: 0.1
+    visual:
+    hungarian:
+    align:
+    diversity:
+    local_contrast:
+
+# LoRA adapters on visual_impl_mlp only (part feature branch).
+# sdf_impl_mlp (shape branch) and attention blocks stay fully frozen so the
+# SDF prediction is stable and shape loss does not diverge.
+lora:
+    rank: 8
+    alpha: 16
+    dropout: 0.05
+    lr: 1.e-4
+    weight_decay: 0.0
+    target_modules: [visual_impl_mlp]
+    also_train_full: [logit_scale]
+
+optim:
+    lr: 3.e-5
+    lr_ft: 1.e-5
+    weight_decay: 0.05
+    fix_dpt: true
+    fix_clip: true
+    clip_norm:
+    amp: false
+    accum: 1
+    sched: false
+
+tb:
+    num_images: [4,8]
+
+freq:
+    print: 20
+    print_eval: 10
+    scalar: 2000
+    vis: 1000
+    save_vis: 1000
+    ckpt_latest: 100
+    eval: 10
