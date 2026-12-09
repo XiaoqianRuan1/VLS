@@ -32,6 +32,7 @@ We test our code on Linux with Python 3.9, PyTorch 2.8.0 and CUDA 12.8. Please i
   source envs/ovp3r_pointwise/bin/activate
   ```
 ## 🎁 Checkpoints
+The pretrained model VLS is available on Hugging Face. Please refer to the model card there for more details.
 | Model| Link |
   |-------|------------|
   | VLS | [Download](https://huggingface.co/xiaoqian12/VLS/blob/main/latest.ckpt)|
