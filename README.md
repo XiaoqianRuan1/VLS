@@ -32,7 +32,6 @@ We test our code on Linux with Python 3.9, PyTorch 2.8.0 and CUDA 12.8. Please i
   source envs/ovp3r_pointwise/bin/activate
   ```
 ## 🎁 Checkpoints
-| Model | Description | Size | Link |
-  |-------|-------------|-------------|
-  | VLS | Point-wise open-vocabulary partonomic reconstruction | 778M |
-  [Download]([https://huggingface.co/<user>/<model_repo>/blob/main/latest.ckpt](https://huggingface.co/xiaoqian12/VLS/blob/main/latest.ckpt)) |
+| Model| Link |
+  |-------|------------|
+  | VLS | [Download](https://huggingface.co/xiaoqian12/VLS/blob/main/latest.ckpt)|
