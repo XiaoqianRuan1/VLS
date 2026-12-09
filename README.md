@@ -1,5 +1,5 @@
 # VLS: A Vision-Language-Shape Model for Open-Vocabulary Partonomic 3D Reconstruction
-## Environment Setup
+## 🤗 Environment Setup
 ### Install Requirements
 We test our code on Linux with Python 3.9, PyTorch 2.8.0 and CUDA 12.8. Please install PyTorch via the [official](https://pytorch.org/) site first, then install the other requirements:
 
