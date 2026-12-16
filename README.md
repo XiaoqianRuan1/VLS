@@ -1,5 +1,5 @@
 # VLS: A Vision-Language-Shape Model for Open-Vocabulary Partonomic 3D Reconstruction
-## 🤗 Environment Setup
+## Environment Setup
 ### Install Requirements
   ```bash
   conda create -n vls python=3.9 -y
@@ -21,8 +21,13 @@
   cd ../..
   ```
 
-## 🎁 Checkpoints
+## Checkpoints
 The pretrained model VLS is available on Hugging Face. Please refer to the model card there for more details.
 | Model| Link |
   |-------|------------|
   | VLS | [Download](https://huggingface.co/xiaoqian12/VLS/blob/main/latest.ckpt)|
+
+## Inference
+```
+python vls_pipeline.py --ckpt <ckpt_dest> --images_dir <image_folder> --masks_dir <mask_folder> --category Cate --part_name <part_name_list> --out_dir <output_folder>
+```
