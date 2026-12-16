@@ -31,3 +31,8 @@ The pretrained model VLS is available on Hugging Face. Please refer to the model
 ```
 python vls_pipeline.py --ckpt <ckpt_dest> --images_dir <image_folder> --masks_dir <mask_folder> --category Cate --part_name <part_name_list> --out_dir <output_folder>
 ```
+
+## Evaluation
+```
+python evaluate.py --yaml=options/distill.yaml --ckpt=<ckpt> --name=eval --data.dataset_test=shapenetpart --category="<category>" --eval.vox_res=128 --eval.icp=true
+```
