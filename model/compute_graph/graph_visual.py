@@ -62,11 +62,8 @@ class Graph(nn.Module):
             self.rgb_encoder = None
         # implicit function
         feat_res = opt.H // opt.arch.win_size
-        
-        self.impl_network = TextImplicit(feat_res**2, latent_dim=opt.arch.latent_dim, semantic=None is not None, n_channels=opt.arch.impl.n_channels, n_blocks_attn=opt.arch.impl.att_blocks, n_layers_mlp=opt.arch.impl.mlp_layers, num_heads=opt.arch.num_heads, posenc_3D=opt.arch.impl.posenc_3D,mlp_ratio=opt.arch.impl.mlp_ratio, skip_in=opt.arch.impl.skip_in, pos_perlayer=opt.arch.impl.posenc_perlayer)
-        """
+    
         self.impl_network = TextFixedDeformImplicit(feat_res**2, latent_dim=opt.arch.latent_dim*2 if self.rgb_encoder else opt.arch.latent_dim, semantic=self.rgb_encoder is not None, n_channels=opt.arch.impl.n_channels, n_blocks_attn=opt.arch.impl.att_blocks, n_layers_mlp=opt.arch.impl.mlp_layers, num_heads=opt.arch.num_heads, posenc_3D=opt.arch.impl.posenc_3D, mlp_ratio=opt.arch.impl.mlp_ratio, skip_in=opt.arch.impl.skip_in, pos_perlayer=opt.arch.impl.posenc_perlayer)
-        """
         self.text_embed = TextEmbed()
         
         # loss functions
@@ -128,7 +125,7 @@ class Graph(nn.Module):
         Return:
           part_name: the text embedding for each part
         """
-        part_name_file = "/mnt/sde1/xiaoqianruan/ZeroShape1/data/home/ubuntu/data/processed_final_versions_synthetic/part_embedding.npy"
+        part_name_file = "xx/part_embedding.npy"
         part_name = np.load(part_name_file)
         # data = np.load(part_name_file, allow_pickle=True).item()
         # part_name = data["part_name"]
@@ -206,12 +203,7 @@ class Graph(nn.Module):
                 var.gt_surf_points = torch.gather(var.gt_points_cam, dim=1, index=close_surf_idx)
             # [B, N], [B, N, 1+feat_res**2], inference the impl_network for 3D loss
             
-            """
             var.pred_sample, attn = self.impl_network(var.latent_depth, var.mask_input_map > 0.5, var.gt_points_cam, var.gt_points)
-            var.pred_sample_occ, var.pred_sample_text = var.pred_sample[:,:,0].squeeze(-1), var.pred_sample[:,:,1:]
-            var.logits_with_text = self.text_embed.contrastive_text(var.pred_sample_text, var.part_name)
-            """
-            var.pred_sample, attn = self.impl_network(var.latent_depth, var.latent_semantic, var.gt_points_cam)
             var.pred_sample_occ, var.pred_sample_text = var.pred_sample[:,:,0].squeeze(-1), var.pred_sample[:,:,1:]
             var.logits_with_text = self.text_embed.contrastive_text(var.pred_sample_text, var.part_name)
         if 'gt_sample_visual' in var and 'gt_sample_sdf' in var:
