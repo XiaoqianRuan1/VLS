@@ -6,12 +6,16 @@
   conda activate vls
 
   pip install -r requirements.txt
+  ```
 
-  # for chamfer distance
+  Build Chamfer Distance evaluation from source
+  ```
   cd external/chamfer3D
   python3 setup.py install
   cd ../..
-  # for multi-scale deformable attention
+  ```
+  Build Deformable Attention module from source
+  ```
   cd external/ms_deform_attn
   python3 setup.py build install
   cd ../..
