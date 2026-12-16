@@ -44,5 +44,5 @@ python train.py --yaml=options/distill.yaml --name=vls_stage1 --optim.sched=fals
 ```
 The command for self-supervised finetuning.
 ```
-python train.py --yaml=options/graph_visual.yaml --name=vls_stage2 --optim.sched=false --max_epoch=150
+python train.py --yaml=options/visual.yaml --name=vls_stage2 --load=<distill/best.ckpt>
 ```
