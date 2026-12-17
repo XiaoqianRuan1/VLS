@@ -9,14 +9,9 @@ We generate SDF samples from the original 3D meshes using a modified version of 
 ### Visual Feature Extraction
 We associate visible near-surface SDF samples with dense visual features extracted from the rendered images. The available data indicates that CLIP ViT-B/16 patch features are reduced to 128 dimensions and associated with the corresponding 3D points. Points without valid visual correspondences are assigned zero-valued features.
 
-## 3. Stage II: Self-supervised Fine-tuning
-### 3.1. ShapeNetPart
-### 3.2. PartNetE
+## Stage II: Self-supervised Fine-tuning
+### Image Rendering
+ShapeNetPart reuses the RGB images, masks, depths, and camera parameters of ZeroShape ShapeNet55. PartNetE objects are rendered from 24 viewpoints. Depths come from PyTorch3D after normalizing each mesh by its bounding box. 
 
-## 4. Semantic Part Vocabulary
-
-## 5. Dataset Directory Structure
-
-## 6. Training and Validation Splits
-
-## 7. Reproducibility Notes
+### Point-wise Part Labels
+Every SDF sample gets the label of the part it belongs to. ShapeNetPart labels come from the official ShapeNetPart annotations. Surface points are labelled by nearest neighbor after aligning the annotation to the ShapeNet mesh. PartNet labels come from the PartNet-Mobility part segmentation. 
