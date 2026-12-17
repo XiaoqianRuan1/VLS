@@ -43,9 +43,6 @@ arch:
         mlp_layers: 8
         posenc_3D: 0
         skip_in: [2,4,6]
-        # projection for deformable-attention reference points: false = weak-perspective
-        # (crude fixed affine remap of raw X,Y, ignoring Z), true = full perspective
-        # (u=fx*X/Z+cx, v=fy*Y/Z+cy). See TextFixedDeformImplicit.project vs .projection.
         perspective_proj: false
 
 eval:
@@ -59,9 +56,6 @@ eval:
     f_thresholds: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2]
 
 data:
-    # 16 = PartNet-unseen (11 cats) + ShapeNetPart-unseen (5 cats), the true
-    # zero-shot generalization split (data.finetune_unseen), not the 49-category
-    # combined ShapeNetPart+PartNet train-list set data.finetune would give.
     num_classes_test: 16
     max_img_cat:
     dataset_train: synthetic
@@ -79,8 +73,6 @@ data:
         subset: ShapeNet55,objaverse
         percentage: 1
         exclude_unseen: false
-        # per-category train-split repeat factor, e.g. {Eyeglasses: 4} --
-        # see data/synthetic.py's get_list(). null/omitted category = 1x.
         oversample: null
     finetune:
         max_val_imgs: 10
@@ -109,12 +101,6 @@ loss_weight:
 optim:
     lr: 3.e-5
     lr_ft: 1.e-5
-    # LR for impl_network.visual_impl_mlp's own param group + head-only
-    # warm-up length (iterations) during which every other module is frozen.
-    # Defaults (= lr, 0 iters) reproduce the old un-split single-group
-    # behavior exactly -- override both via CLI when resuming from a
-    # reset_visual_head.py checkpoint. See distill_engine.py setup_optimizer
-    # / _freeze_non_visual / train_iteration, added 2026-08-02.
     lr_visual: 3.e-5
     visual_warmup_iters: 0
     weight_decay: 0.05
