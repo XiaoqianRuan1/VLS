@@ -1,4 +1,5 @@
 # VLS: A Vision-Language-Shape Model for Open-Vocabulary Partonomic 3D Reconstruction
+## NeurIPS 2026 
 ## Environment Setup
 ### Install Requirements
   ```bash
