@@ -206,6 +206,7 @@ class Graph(nn.Module):
             var.pred_sample, attn = self.impl_network(var.latent_depth, var.mask_input_map > 0.5, var.gt_points_cam, var.gt_points)
             var.pred_sample_occ, var.pred_sample_text = var.pred_sample[:,:,0].squeeze(-1), var.pred_sample[:,:,1:]
             var.logits_with_text = self.text_embed.contrastive_text(var.pred_sample_text, var.part_name)
+            
         if 'gt_sample_visual' in var and 'gt_sample_sdf' in var:
             with torch.no_grad():
                 # get the normalizing fac based on the GT seen surface
