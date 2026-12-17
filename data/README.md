@@ -1,8 +1,7 @@
 # Data Preparation
+Our training pipeline consists of two stages. We use ShapeNet55 and Objaverse-LVIS for Vision-Language-Shape Pretraining, and ShapeNetPart and PartNetE for semantic part supervision during the Self-supervised fine-tuning. 
 
-## 1. Dataset Overview
-
-## 2. Stage I: Vision-Language-Shape Pretraining
+## Stage I: Vision-Language-Shape Pretraining
 ### 2.1. Image Rendering
 ### 2.2. SDF Generation
 ### 2.3. Coordinate Transformation
