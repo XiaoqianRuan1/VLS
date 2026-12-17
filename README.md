@@ -34,6 +34,12 @@ The pretrained model VLS is available on Hugging Face. Please refer to the model
   |Distill |Vision-Language-Shape Pretraining | [Download](https://huggingface.co/xiaoqian12/VLS/resolve/main/distill.ckpt)|
   | VLS | Self-Supervised Finetuning | [Download](https://huggingface.co/xiaoqian12/VLS/resolve/main/shape.ckpt)|
 
+## Data Preparation
+Our training pipeline involves four datasets across two training stages.
+Please refer to Data Preparation for details. 
+
+
+
 ## Inference
 Given an input image, its foreground mask, and a list of part names, VLS outputs the colored 3D mesh.
 ```
