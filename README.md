@@ -1,7 +1,7 @@
 # VLS: A Vision-Language-Shape Model for Open-Vocabulary Partonomic 3D Reconstruction
 ## NeurIPS 2026 
 <p align="center">
-  <img src="motivation.png" width="90%">
+  <img src="motivation.png" width="80%">
   <br>
 </p>
 
