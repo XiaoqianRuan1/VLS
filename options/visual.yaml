@@ -1,7 +1,3 @@
-# Stage 2: supervised fine-tuning with point-wise part labels on ShapeNetPart + PartNet
-# (model/visual_engine.py + model/compute_graph/graph_visual.py, data/finetune.py).
-# Initialise from the stage-1 checkpoint (options/distill.yaml) with --load.
-# Losses: occupancy (shape) + per-point cross-entropy against the CLIP part-name embeddings (text).
 group: shape
 name: vls_stage2
 load: output/shape/vls_stage1/latest.ckpt
@@ -66,8 +62,6 @@ data:
     dataset_test: finetune
     num_workers: 6
     bgcolor: 1
-    # CLIP ViT-B/16 embeddings of "<part> of <Category>" [296, 512]; row i = part label i in part_processed/
-    part_embedding: assets/part_embedding_296.npy
     finetune:
         subset: ShapeNetPart,PartNet
         percentage: 1
