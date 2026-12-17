@@ -36,7 +36,7 @@ The pretrained model VLS is available on Hugging Face. Please refer to the model
 
 ## Data Preparation
 Our training pipeline involves four datasets across two training stages.
-Please refer to Data Preparation for details. 
+Please refer to [Data Preparation](data/README.md) for details. 
 
 
 
