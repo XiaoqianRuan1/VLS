@@ -52,3 +52,12 @@ The command for self-supervised finetuning.
 ```
 python train.py --yaml=options/visual.yaml --name=vls_stage2 --load=<distill/best.ckpt>
 ```
+
+## Reference
+Please use the following BibTeX entry if you find our work helpful!
+```
+@article{ruanvls,
+  title={VLS: A Vision-Language-Shape Model for Open-Vocabulary Partonomic 3D Reconstruction},
+  author={Ruan, Xiaoqian and Yu, Pei and Jia, Dian and Park, Hyeonjeong and Xiong, Peixi and Tang, Wei}
+}
+```
