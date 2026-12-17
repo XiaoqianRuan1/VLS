@@ -3,8 +3,8 @@
 <p align="center">
   <img src="motivation.png" width="90%">
   <br>
-  <em>Figure 1. Overview of our proposed framework.</em>
 </p>
+
 ## Environment Setup
 ### Install Requirements
   ```bash
