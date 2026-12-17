@@ -29,10 +29,10 @@
 
 ## Checkpoints
 The pretrained model VLS is available on Hugging Face. Please refer to the model card there for more details.
-| Model| Link |
-  |-------|------------|
-  |Distill | [Download](https://huggingface.co/xiaoqian12/VLS/resolve/main/distill.ckpt)|
-  | VLS | [Download](https://huggingface.co/xiaoqian12/VLS/resolve/main/shape.ckpt)|
+| Model| Description | Link |
+  |-------|------------|------------------|
+  |Distill |Vision-Language-Shape Pretraining | [Download](https://huggingface.co/xiaoqian12/VLS/resolve/main/distill.ckpt)|
+  | VLS | Self-Supervised Finetuning | [Download](https://huggingface.co/xiaoqian12/VLS/resolve/main/shape.ckpt)|
 
 ## Inference
 ```
